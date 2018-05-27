@@ -1,5 +1,5 @@
 # Authentication
-All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821). Verification against **_production ldap_** since everyone remember their login, but maybe not for test and preprod.  
+All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821). Verification against **_production ldap_** since everyone remember their daily login, but maybe not for test and preprod.  
 # [Topic API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Topics.kt)
 GET list of topics in kafka cluster - ./api/v1/topics
 ```
@@ -30,6 +30,200 @@ Result
     }
 }
 ```
+***
+POST a new topic - ./api/v1/topics
+Example payload
+```json
+{"name":"testing03","numPartitions":1,"replicationFactor":1}
+```
+Result
+```json
+{
+    "first": {
+        "first": "Topic testing03",
+        "second": "Created"
+    },
+    "second": [
+        {
+            "groupType": "producer",
+            "name": "KAFKA_PRODUCER_testing03",
+            "members": [
+            ],
+            "result": {
+                "protocolOpType": 105,
+                "responseControls": [
+                ],
+                "messageID": 2,
+                "resultCode": {
+                    "intValue": 0,
+                    "name": "success",
+                    "stringRepresentation": "0 (success)"
+                },
+                "diagnosticMessage": null,
+                "matchedDN": null,
+                "referralURLs": [
+                ]
+            }
+        },
+        {
+            "groupType": "consumer",
+            "name": "KAFKA_CONSUMER_testing03",
+            "members": [
+            ],
+            "result": {
+                "protocolOpType": 105,
+                "responseControls": [
+                ],
+                "messageID": 3,
+                "resultCode": {
+                    "intValue": 0,
+                    "name": "success",
+                    "stringRepresentation": "0 (success)"
+                },
+                "diagnosticMessage": null,
+                "matchedDN": null,
+                "referralURLs": [
+                ]
+            }
+        }
+    ],
+    "third": {
+        "first": [
+            {
+                "resource": {
+                    "resourceType": "TOPIC",
+                    "name": "testing03"
+                },
+                "entry": {
+                    "data": {
+                        "principal": "Group:KAFKA_PRODUCER_testing03",
+                        "host": "*",
+                        "operation": "WRITE",
+                        "permissionType": "ALLOW"
+                    }
+                }
+            },
+            {
+                "resource": {
+                    "resourceType": "TOPIC",
+                    "name": "testing03"
+                },
+                "entry": {
+                    "data": {
+                        "principal": "Group:KAFKA_PRODUCER_testing03",
+                        "host": "*",
+                        "operation": "DESCRIBE",
+                        "permissionType": "ALLOW"
+                    }
+                }
+            },
+            {
+                "resource": {
+                    "resourceType": "TOPIC",
+                    "name": "testing03"
+                },
+                "entry": {
+                    "data": {
+                        "principal": "Group:KAFKA_CONSUMER_testing03",
+                        "host": "*",
+                        "operation": "READ",
+                        "permissionType": "ALLOW"
+                    }
+                }
+            },
+            {
+                "resource": {
+                    "resourceType": "TOPIC",
+                    "name": "testing03"
+                },
+                "entry": {
+                    "data": {
+                        "principal": "Group:KAFKA_CONSUMER_testing03",
+                        "host": "*",
+                        "operation": "DESCRIBE",
+                        "permissionType": "ALLOW"
+                    }
+                }
+            }
+        ],
+        "second": "Created"
+    }
+}
+```
+***
+DELETE a topic - ./api/v1/topcis/{topicName}
+No payload required
+Result
+```json
+{
+    "first": {
+        "first": "Topic testing07",
+        "second": "Deleted"
+    },
+    "second": [
+        {
+            "groupType": "producer",
+            "name": "KAFKA_PRODUCER_testing07",
+            "members": [
+            ],
+            "result": {
+                "protocolOpType": 107,
+                "responseControls": [
+                ],
+                "messageID": 2,
+                "resultCode": {
+                    "intValue": 0,
+                    "name": "success",
+                    "stringRepresentation": "0 (success)"
+                },
+                "diagnosticMessage": null,
+                "matchedDN": null,
+                "referralURLs": [
+                ]
+            }
+        },
+        {
+            "groupType": "consumer",
+            "name": "KAFKA_CONSUMER_testing07",
+            "members": [
+            ],
+            "result": {
+                "protocolOpType": 107,
+                "responseControls": [
+                ],
+                "messageID": 3,
+                "resultCode": {
+                    "intValue": 0,
+                    "name": "success",
+                    "stringRepresentation": "0 (success)"
+                },
+                "diagnosticMessage": null,
+                "matchedDN": null,
+                "referralURLs": [
+                ]
+            }
+        }
+    ],
+    "third": {
+        "first": {
+            "resourceFilter": {
+                "resourceType": "TOPIC",
+                "name": "testing07"
+            },
+            "entryFilter": {
+                "data": {
+                    "principal": null,
+                    "host": null,
+                    "operation": "ANY",
+                    "permissionType": "ANY"
+                }
+            }
+        },
+        "second": "Deleted"
+    }
+}
+```
+***
 GET topic configuration - ./api/v1/topics/{topicName}
 ```
 http://localhost:8080/api/v1/topics/testing01
@@ -211,6 +405,7 @@ Result
     }
 }
 ```
+***
 PUT an update of topic configuration - ./api/v1/topcis/{topicName}
 
 Example payload
@@ -224,6 +419,149 @@ Result
     "second": "has been updated"
 }
 ```
+***
+GET topic access control lists - ./api/v1/topics/{topicName}/acls
+```
+http://localhost:8080/api/v1/topics/testing01/acls
+```
+Result
+```json
+[
+    {
+        "resource": {
+            "resourceType": "TOPIC",
+            "name": "testing01"
+        },
+        "entry": {
+            "data": {
+                "principal": "Group:KAFKA_PRODUCER_testing01",
+                "host": "*",
+                "operation": "WRITE",
+                "permissionType": "ALLOW"
+            }
+        }
+    },
+    {
+        "resource": {
+            "resourceType": "TOPIC",
+            "name": "testing01"
+        },
+        "entry": {
+            "data": {
+                "principal": "Group:KAFKA_PRODUCER_testing01",
+                "host": "*",
+                "operation": "DESCRIBE",
+                "permissionType": "ALLOW"
+            }
+        }
+    },
+    {
+        "resource": {
+            "resourceType": "TOPIC",
+            "name": "testing01"
+        },
+        "entry": {
+            "data": {
+                "principal": "Group:KAFKA_CONSUMER_testing01",
+                "host": "*",
+                "operation": "READ",
+                "permissionType": "ALLOW"
+            }
+        }
+    },
+    {
+        "resource": {
+            "resourceType": "TOPIC",
+            "name": "testing01"
+        },
+        "entry": {
+            "data": {
+                "principal": "Group:KAFKA_CONSUMER_testing01",
+                "host": "*",
+                "operation": "DESCRIBE",
+                "permissionType": "ALLOW"
+            }
+        }
+    }
+]
+```
+***
+GET topic groups and members - ./api/v1/{topicName}/groups
+```
+http://localhost:8080/api/v1/topics/testing01/groups
+```
+Result
+```json
+[
+    {
+        "groupType": "producer",
+        "name": "KAFKA_PRODUCER_testing01",
+        "members": [
+            "uid=srvkafkaproducer,ou=users,dc=security,dc=example,dc=com"
+        ],
+        "result": {
+            "protocolOpType": null,
+            "responseControls": [
+            ],
+            "messageID": 0,
+            "resultCode": {
+                "intValue": 0,
+                "name": "success",
+                "stringRepresentation": "0 (success)"
+            },
+            "diagnosticMessage": null,
+            "matchedDN": null,
+            "referralURLs": [
+            ]
+        }
+    },
+    {
+        "groupType": "consumer",
+        "name": "KAFKA_CONSUMER_testing01",
+        "members": [
+        ],
+        "result": {
+            "protocolOpType": null,
+            "responseControls": [
+            ],
+            "messageID": 0,
+            "resultCode": {
+                "intValue": 0,
+                "name": "success",
+                "stringRepresentation": "0 (success)"
+            },
+            "diagnosticMessage": null,
+            "matchedDN": null,
+            "referralURLs": [
+            ]
+        }
+    }
+]
+```
+***
+PUT an update of groups membership - ./api/v1/topics/{topicName}/groups
+Example payload
+```json
+{"role": "producer","operation": "remove","member":"srvkafkaproducer2"}
+```
+Result
+```json
+{
+    "protocolOpType": 103,
+    "responseControls": [
+    ],
+    "messageID": 3,
+    "resultCode": {
+        "intValue": 0,
+        "name": "success",
+        "stringRepresentation": "0 (success)"
+    },
+    "diagnosticMessage": null,
+    "matchedDN": null,
+    "referralURLs": [
+    ]
+}
+```
 # [Broker API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Brokers.kt) 
 GET list of brokers in kafka cluster - ./api/v1/brokers
 ```
@@ -233,6 +571,7 @@ Result
 ```json
 [{"id":0,"idString":"0","host":"localhost","port":9092,"rack":null}]
 ```
+***
 GET configuration for a broker - ./api/v1/brokers/{brokerID}
 ```
 http://localhost:8080/api/v1/brokers/0
@@ -332,7 +671,6 @@ Result
         }
     }
 ]
-
 ```
 # [Group API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Groups.kt)
 GET kafka groups - ./api/v1/groups
@@ -350,6 +688,7 @@ Result
     "KAFKA_PRODUCER_testing09"
 ]
 ```
+***
 GET kafka group members - ./api/v1/groups/{groupName}
 ```
 http://localhost:8080/api/v1/groups/KAFKA_CONSUMER_testing09
