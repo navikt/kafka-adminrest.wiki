@@ -1,7 +1,7 @@
 # Authentication
 All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821). Verification against **_production ldap_** since everyone remember their daily login, but maybe not for test and preprod.  
 # [Topic API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Topics.kt)
-GET list of topics in kafka cluster - ./api/v1/topics
+### GET list of topics in kafka cluster - ./api/v1/topics
 ```
 http://localhost:8080/api/v1/topics
 ```
@@ -31,7 +31,8 @@ Result
 }
 ```
 ***
-POST a new topic - ./api/v1/topics
+### POST a new topic - ./api/v1/topics
+
 Example payload
 ```json
 {"name":"testing03","numPartitions":1,"replicationFactor":1}
@@ -151,8 +152,10 @@ Result
 }
 ```
 ***
-DELETE a topic - ./api/v1/topcis/{topicName}
+### DELETE a topic - ./api/v1/topcis/{topicName}
+
 No payload required
+
 Result
 ```json
 {
@@ -224,7 +227,7 @@ Result
 }
 ```
 ***
-GET topic configuration - ./api/v1/topics/{topicName}
+### GET topic configuration - ./api/v1/topics/{topicName}
 ```
 http://localhost:8080/api/v1/topics/testing01
 ```
@@ -406,12 +409,13 @@ Result
 }
 ```
 ***
-PUT an update of topic configuration - ./api/v1/topcis/{topicName}
-
+### PUT an update of topic configuration - ./api/v1/topics/{topicName}
+ 
 Example payload
 ```json
 {"name": "retention.ms","value": "3600555"}
 ```
+
 Result
 ```json
 {
@@ -420,7 +424,7 @@ Result
 }
 ```
 ***
-GET topic access control lists - ./api/v1/topics/{topicName}/acls
+### GET topic access control lists - ./api/v1/topics/{topicName}/acls
 ```
 http://localhost:8080/api/v1/topics/testing01/acls
 ```
@@ -486,7 +490,7 @@ Result
 ]
 ```
 ***
-GET topic groups and members - ./api/v1/{topicName}/groups
+### GET topic groups and members - ./api/v1/topics/{topicName}/groups
 ```
 http://localhost:8080/api/v1/topics/testing01/groups
 ```
@@ -539,7 +543,8 @@ Result
 ]
 ```
 ***
-PUT an update of groups membership - ./api/v1/topics/{topicName}/groups
+### PUT an update of groups membership - ./api/v1/topics/{topicName}/groups
+
 Example payload
 ```json
 {"role": "producer","operation": "remove","member":"srvkafkaproducer2"}
@@ -563,7 +568,7 @@ Result
 }
 ```
 # [Broker API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Brokers.kt) 
-GET list of brokers in kafka cluster - ./api/v1/brokers
+### GET list of brokers in kafka cluster - ./api/v1/brokers
 ```
 http://localhost:8080/api/v1/brokers
 ```
@@ -572,7 +577,7 @@ Result
 [{"id":0,"idString":"0","host":"localhost","port":9092,"rack":null}]
 ```
 ***
-GET configuration for a broker - ./api/v1/brokers/{brokerID}
+### GET configuration for a broker - ./api/v1/brokers/{brokerID}
 ```
 http://localhost:8080/api/v1/brokers/0
 ```
@@ -607,7 +612,7 @@ Result (shortened)
 }
 ```
 # [Access Control List API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/AccessControlList.kt)
-GET ACLs in kafka cluster - ./api/v1/acls
+### GET ACLs in kafka cluster - ./api/v1/acls
 ```
 http://localhost:8080/api/v1/acls
 ```
@@ -673,7 +678,7 @@ Result
 ]
 ```
 # [Group API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Groups.kt)
-GET kafka groups - ./api/v1/groups
+### GET kafka groups - ./api/v1/groups
 ```
 http://localhost:8080/api/v1/groups
 ```
@@ -689,7 +694,7 @@ Result
 ]
 ```
 ***
-GET kafka group members - ./api/v1/groups/{groupName}
+### GET kafka group members - ./api/v1/groups/{groupName}
 ```
 http://localhost:8080/api/v1/groups/KAFKA_CONSUMER_testing09
 ```
