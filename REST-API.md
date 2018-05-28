@@ -37,7 +37,7 @@ Result
 
 Example payload
 ```json
-{"name":"testing03","numPartitions":1,"replicationFactor":1}
+{"name":"testing03","numPartitions":1}
 ```
 Result
 ```json
