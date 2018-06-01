@@ -1,3 +1,17 @@
+# Overview
+| __Entity__ | __GET__ | __POST__ | _PUT_ | _DELETE_ |
+|------------|---------|----------|-------|----------|
+| /acls | get all acls | N/A | N/A | N/A |
+| /brokers   | get list of brokers | N/A | N/A | N/A | 
+| /brokers/{brokerID} | get broker config | N/A | N/A | N/A |
+| /groups | get kafka LDAP groups |  N/A | N/A | N/A |
+| /groups/{groupName} | get members | N/A | N/A | N/A | 
+| /topics | get all topics | [create new topic](###New-topic) | N/A | N/A |
+| /topics/{topicName} | get topic config | N/A | update topic config | delete topic |
+| /topics/{topicName}/acls | get topic acls | N/A | N/A | N/A |
+| /topics/{topicName}/groups | get topic groups and members | N/A | update groups members | N/A | 
+
+
 # Authentication
 All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821). Verification against **_production ldap_** since everyone remember their daily login, but maybe not for test and preprod.
 
@@ -33,8 +47,7 @@ Result
 }
 ```
 ***
-### POST a new topic - ./api/v1/topics
-
+### New topic
 Example payload
 ```json
 {"name":"testing03","numPartitions":1}
