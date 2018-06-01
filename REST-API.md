@@ -6,8 +6,8 @@
 | /brokers/{brokerID} | get broker config | N/A | N/A | N/A |
 | /groups | get kafka LDAP groups |  N/A | N/A | N/A |
 | /groups/{groupName} | get members | N/A | N/A | N/A | 
-| /topics | get all topics | [create new topic](###New-topic) | N/A | N/A |
-| /topics/{topicName} | get topic config | N/A | update topic config | delete topic |
+| /topics | [get all topics](#get-topics) | [create new topic](#new-topic) | N/A | N/A |
+| /topics/{topicName} | [get topic config](#get-topic-configuration) | N/A | [update topic config](#update-topic-configuration) | [delete topic](#delete-topic) |
 | /topics/{topicName}/acls | get topic acls | N/A | N/A | N/A |
 | /topics/{topicName}/groups | get topic groups and members | N/A | update groups members | N/A | 
 
@@ -17,29 +17,16 @@ All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g.
 
 Each of the APIs is a link to the corresponding code. Please look into code details for more information.  
 # [Topic API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Topics.kt)
-### GET list of topics in kafka cluster - ./api/v1/topics
-```
-http://localhost:8080/api/v1/topics
-```
-Result
+### Get topics
+Result 
 ```json
 {
     "testing01": {
         "name": "testing01",
         "internal": false
-    },
-    "testing07": {
-        "name": "testing07",
-        "internal": false
-    },
     "_schemas": {
         "name": "_schemas",
         "internal": false
-    },
-    "testing09": {
-        "name": "testing09",
-        "internal": false
-    },
     "__confluent.support.metrics": {
         "name": "__confluent.support.metrics",
         "internal": false
@@ -48,9 +35,9 @@ Result
 ```
 ***
 ### New topic
-Example payload
+JSON payload with topic name and number of partitions (normally 3).
 ```json
-{"name":"testing03","numPartitions":1}
+{"name":"testing03","numPartitions":3}
 ```
 Result
 ```json
@@ -167,7 +154,7 @@ Result
 }
 ```
 ***
-### DELETE a topic - ./api/v1/topcis/{topicName}
+### Delete topic
 
 No payload required
 
@@ -242,102 +229,15 @@ Result
 }
 ```
 ***
-### GET topic configuration - ./api/v1/topics/{topicName}
-```
-http://localhost:8080/api/v1/topics/testing01
-```
-Result
+### Get topic configuration
+Result is a long list of details. See code for which of these can be updated. 
 ```json
 {
     "ConfigResource{type=TOPIC, name='testing01'}": {
         "entries": [
             {
-                "name": "compression.type",
-                "value": "producer",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "message.format.version",
-                "value": "1.0-IV0",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "file.delete.delay.ms",
-                "value": "60000",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "leader.replication.throttled.replicas",
-                "value": "",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
                 "name": "max.message.bytes",
                 "value": "1000012",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "min.compaction.lag.ms",
-                "value": "0",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "message.timestamp.type",
-                "value": "CreateTime",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "min.insync.replicas",
-                "value": "1",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "segment.jitter.ms",
-                "value": "0",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "preallocate",
-                "value": "false",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "index.interval.bytes",
-                "value": "4096",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "min.cleanable.dirty.ratio",
-                "value": "0.5",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "unclean.leader.election.enable",
-                "value": "false",
                 "isDefault": true,
                 "isSensitive": false,
                 "isReadOnly": false
@@ -350,72 +250,9 @@ Result
                 "isReadOnly": false
             },
             {
-                "name": "delete.retention.ms",
-                "value": "86400000",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "cleanup.policy",
-                "value": "delete",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "flush.ms",
-                "value": "9223372036854775807",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "follower.replication.throttled.replicas",
-                "value": "",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "segment.bytes",
-                "value": "1073741824",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
                 "name": "retention.ms",
                 "value": "3600555",
                 "isDefault": false,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "segment.ms",
-                "value": "604800000",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "message.timestamp.difference.max.ms",
-                "value": "9223372036854775807",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "flush.messages",
-                "value": "9223372036854775807",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "segment.index.bytes",
-                "value": "10485760",
-                "isDefault": true,
                 "isSensitive": false,
                 "isReadOnly": false
             }
@@ -424,9 +261,9 @@ Result
 }
 ```
 ***
-### PUT an update of topic configuration - ./api/v1/topics/{topicName}
+### Update topic configuration
  
-Example payload
+Payload is name of the configuration entry and value.
 ```json
 {"name": "retention.ms","value": "3600555"}
 ```
