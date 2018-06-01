@@ -551,8 +551,8 @@ Example payload
 ```json
 {"role": "producer","operation": "remove","member":"srvkafkaproducer2"}
 
-role is one of producer|consumer
-operation is one of add|remove
+role: producer|consumer
+operation: add|remove
 ```
 Result
 ```json
