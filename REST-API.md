@@ -263,7 +263,7 @@ Result is a long list of details. See code for which of these can be updated.
 ***
 ### Update topic configuration
  
-Payload is name of the configuration entry and value.
+JSON payload with name of the configuration entry and new value.
 ```json
 {"name": "retention.ms","value": "3600555"}
 ```
