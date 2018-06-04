@@ -36,6 +36,8 @@ The following will be created
 1. The new topic 'name' with 'numPartitions' and replica factor inherited from the default replica factor setting in broker configuration
 2. A couple of LDAP groups, one producer - and one consumer group
 3. A set of access control lists for the topic. The producer group gets DESCRIBE and WRITE access, while the consumer group gets DESCRIBE and READ.
+
+_*Observation*_ - due to restrictions in length of group name i Active Directory (CN length <= 64), topic name length <= 61.  
 ***
 
 ### Delete topic
