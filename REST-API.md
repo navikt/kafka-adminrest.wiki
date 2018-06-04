@@ -28,13 +28,20 @@ JSON payload with topic name and number of partitions (normally 3).
 ```json
 {"name":"testing03","numPartitions":3}
 ```
-Result TBD
+The following will be created
+1. The new topic ´name´ with ´numPartitions´ and replica factor inherited from the default replica factor setting in broker configuration
+2. A couple of LDAP groups, one producer - and one consumer group
+3. A set of access control lists for the topic. The producer group gets DESCRIBE and WRITE access, while the consumer group gets DESCRIBE and READ.
 ***
 ### Delete topic
 
-No payload required
+No payload required and all events in topic will be deleted. There is no point of return from this operation.
 
-Result TBD
+The following will be deleted
+1. The set of access control lists for the topic
+2. The producer - and consumer groups in LDAP
+3. The topic itself
+
 ***
 ### Get topic configuration
 Result is a long list of details. See code for which of these can be updated via REST API. 
