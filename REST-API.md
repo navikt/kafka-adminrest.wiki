@@ -1,6 +1,8 @@
 # Overview
+
 ## Prefix
-The list of endpoints below must be prefixed with https://host:port/api/v1/entity
+The list of entities below must be prefixed with https://host:port/api/v1/entity
+
 ## List of endpoints
 | __Entity__ | __GET__ | __POST__ | _PUT_ | _DELETE_ |
 |------------|---------|----------|-------|----------|
@@ -20,21 +22,23 @@ All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g.
 
 Each of the APIs is a link to the corresponding code. Please look into code details for more information.  
 # [Topic API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Topics.kt)
+
 ### Get topics
-Result is a map of topics 
+Returns a map of topics 
 ***
+
 ### New topic
 JSON payload with topic name and number of partitions (normally 3).
 ```json
 {"name":"testing03","numPartitions":3}
 ```
 The following will be created
-1. The new topic ´name´ with ´numPartitions´ and replica factor inherited from the default replica factor setting in broker configuration
+1. The new topic 'name' with 'numPartitions' and replica factor inherited from the default replica factor setting in broker configuration
 2. A couple of LDAP groups, one producer - and one consumer group
 3. A set of access control lists for the topic. The producer group gets DESCRIBE and WRITE access, while the consumer group gets DESCRIBE and READ.
 ***
-### Delete topic
 
+### Delete topic
 No payload required and all events in topic will be deleted. There is no point of return from this operation.
 
 The following will be deleted
@@ -44,62 +48,41 @@ The following will be deleted
 
 ***
 ### Get topic configuration
-Result is a long list of details. See code for which of these can be updated via REST API. 
-```json
-{
-    "ConfigResource{type=TOPIC, name='testing01'}": {
-        "entries": [
-            {
-                "name": "max.message.bytes",
-                "value": "1000012",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "retention.bytes",
-                "value": "-1",
-                "isDefault": true,
-                "isSensitive": false,
-                "isReadOnly": false
-            },
-            {
-                "name": "retention.ms",
-                "value": "3600555",
-                "isDefault": false,
-                "isSensitive": false,
-                "isReadOnly": false
-            }
-        ]
-    }
-}
-```
+Returns a list configuration entries. 
 ***
+
 ### Update topic configuration
  
-JSON payload with name of the configuration entry and new value.
+JSON payload with name of the configuration entry and new value. Please see 'get topic configuration' and code in order to sort out which entries are white listed for update. 
 ```json
 {"name": "retention.ms","value": "3600555"}
 ```
-Result TBD
+
+See [ATOM's kafka page](https://confluence.adeo.no/display/ATOM/Kafka) for changing a topic configuration to compact log with infinite retention.
 ***
+
 ### Get topic access control lists
-Result TBD
+Returns a list of access control list for the topic
 ***
+
 ### Get topic groups and members
-Result
-*** TBD
+Returns the producer - and consumer group with their members
+***
+
 ### Update group membership
 
-JSON payload with role, membership operation and the service user as member.
+JSON payload with role, membership operation and member in matter
 ```json
 {"role": "producer","operation": "remove","member":"srvkafkaproducer2"}
 
 role: producer|consumer
 operation: add|remove
+member: service user to be added/removed
 ```
-Result TBD
+***
+
 # [Broker API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Brokers.kt) 
+
 ### GET list of brokers in kafka cluster - ./api/v1/brokers
 ```
 http://localhost:8080/api/v1/brokers
