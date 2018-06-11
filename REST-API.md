@@ -18,7 +18,7 @@ The list of entities below must be prefixed with https://host:port/api/v1/entity
 
 
 # Authentication
-All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821). Verification against **_production ldap_** since everyone remember their daily login, but maybe not for test and preprod.
+All changes (POST, DELETE, PUT) require basic authentication of valid user (e.g. n145821 or srvsomething). Verification against **_production ldap_** since everyone remember their daily login, but maybe not for test and preprod.
 
 Each of the APIs is a link to the corresponding code. Please look into code details for more information.  
 # [Topic API](https://github.com/navikt/kafka-adminrest/blob/master/src/main/kotlin/no/nav/integrasjon/api/v1/Topics.kt)
